@@ -1,0 +1,7 @@
+# Variant for issue #181: second sentence keeps its original casing and
+# starts a new sentence ("Yes. Robert ..." instead of "Yes, robert ...").
+dataset_name: fr
+doc_to_choice: '{{[sentence1+", n''est-ce pas? Non. "+sentence2_cased, sentence1+", n''est-ce pas? Oui. "+sentence2_cased]}}'
+include: _default_template_yaml
+tag: pawsx_eu_cased
+task: pawsx_fra_Latn_cased

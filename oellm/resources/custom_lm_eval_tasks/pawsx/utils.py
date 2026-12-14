@@ -25,6 +25,8 @@ def process_docs_paraphrases(dataset):
             # Remove final punctuation mark in the first sentence
             if doc["sentence1"].endswith((".", ",", ";")):
                 doc["sentence1"] = doc["sentence1"][:-1]
+            # Original casing, for the *_cased variant tasks (issue #181)
+            doc["sentence2_cased"] = doc["sentence2"]
             # Start the second sentence in lowercase (to be used after "Yes, ...")
             doc["sentence2"] = lowercase_first_letter(doc["sentence2"])
             return doc
