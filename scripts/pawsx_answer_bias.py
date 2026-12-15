@@ -1,6 +1,6 @@
 """Yes/No answer bias of the PAWS-X tasks (issue #181).
 
-For every pawsx_<lang>_Latn[_cased] samples file under OUTPUT_DIR, prints how often
+For every pawsx_<lang>_Latn[_cased|_cased_comma] samples file under OUTPUT_DIR, prints how often
 the model picked "Yes" (choice 1), how often "Yes" is correct, and the accuracy on
 paraphrase pairs (label 1) and non-paraphrase pairs (label 0).
 
@@ -24,11 +24,11 @@ def main():
         sys.exit(__doc__)
     out = Path(sys.argv[1])
     for lang in LANGS:
-        for suffix in ["", "_cased"]:
+        for suffix in ["", "_cased", "_cased_comma"]:
             task = f"pawsx_{lang}_Latn{suffix}"
             files = sorted(out.rglob(f"samples_{task}_2*.jsonl"))
             if not files:
-                sys.exit(f"no samples file for {task} under {out}")
+                continue
             with open(files[-1], encoding="utf-8") as f:
                 rows = [json.loads(line) for line in f]
             preds, labels = [], []

@@ -1,0 +1,8 @@
+# Variant for issue #181: current format ("Yes, ..."), but sentence 2 keeps its
+# original casing ("Yes, Robert ..." instead of "Yes, robert ..."). Only the
+# casing differs from pawsx_deu_Latn.
+dataset_name: de
+doc_to_choice: '{{[sentence1+", richtig? Nein, "+sentence2_cased, sentence1+", richtig? Ja, "+sentence2_cased]}}'
+include: _default_template_yaml
+tag: pawsx_eu_cased_comma
+task: pawsx_deu_Latn_cased_comma

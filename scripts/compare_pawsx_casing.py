@@ -6,7 +6,8 @@ variants on the same pairs, overall and for pairs whose second sentence starts w
 a proper name (heuristic: its capitalised first word also appears inside sentence 1,
 not as its first word, or its first two words, both capitalised, appear in sentence 1).
 
-Usage: python scripts/compare_pawsx_casing.py OUTPUT_DIR
+Usage: python scripts/compare_pawsx_casing.py OUTPUT_DIR [VARIANT_SUFFIX]
+(VARIANT_SUFFIX defaults to _cased; use _cased_comma for the comma variant.)
 """
 
 import json
@@ -55,13 +56,14 @@ def stats(pairs):
 
 
 def main():
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
     out = Path(sys.argv[1])
+    suffix = sys.argv[2] if len(sys.argv) == 3 else "_cased"
     all_pairs, all_names = [], []
     for lang in LANGS:
         old = load(out, f"pawsx_{lang}_Latn")
-        new = load(out, f"pawsx_{lang}_Latn_cased")
+        new = load(out, f"pawsx_{lang}_Latn{suffix}")
         ids = sorted(old.keys() & new.keys())
         pairs = [(old[i]["acc"], new[i]["acc"]) for i in ids]
         names = [p for i, p in zip(ids, pairs) if is_proper_name(new[i]["doc"])]

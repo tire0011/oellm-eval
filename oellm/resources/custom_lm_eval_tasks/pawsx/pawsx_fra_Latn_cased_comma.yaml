@@ -1,0 +1,8 @@
+# Variant for issue #181: current format ("Yes, ..."), but sentence 2 keeps its
+# original casing ("Yes, Robert ..." instead of "Yes, robert ..."). Only the
+# casing differs from pawsx_fra_Latn.
+dataset_name: fr
+doc_to_choice: '{{[sentence1+", n''est-ce pas? Non, "+sentence2_cased, sentence1+", n''est-ce pas? Oui, "+sentence2_cased]}}'
+include: _default_template_yaml
+tag: pawsx_eu_cased_comma
+task: pawsx_fra_Latn_cased_comma
